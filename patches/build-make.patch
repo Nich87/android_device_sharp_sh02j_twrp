@@ -1,0 +1,12 @@
+diff --git a/core/version_defaults.mk b/core/version_defaults.mk
+index 9dc07d1..1ffb951 100644
+--- a/core/version_defaults.mk
++++ b/core/version_defaults.mk
+@@ -79,7 +79,6 @@ PLATFORM_VERSION.OPM1 := 8.1.0
+ # These are the current development codenames, if the build is not a final
+ # release build.  If this is a final release build, it is simply "REL".
+ PLATFORM_VERSION_CODENAME.OPM1 := REL
+-PLATFORM_VERSION := 16.1.0
+ 
+ ifndef PLATFORM_VERSION
+   PLATFORM_VERSION := $(PLATFORM_VERSION.$(TARGET_PLATFORM_VERSION))

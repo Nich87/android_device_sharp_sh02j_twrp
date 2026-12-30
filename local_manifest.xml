@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <project name="Nich87/android_device_sharp_sh02j_twrp" path="device/sharp/sh02j"
+           remote="github" revision="twrp-8.1" />
+</manifest>

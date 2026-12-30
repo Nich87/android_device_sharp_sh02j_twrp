@@ -1,0 +1,8 @@
+# SH-02J stock-kernel device setup. Partition mapping lives in recovery.fstab;
+# this file initializes the measured panel and the stock legacy USB gadget.
+on init
+    write /sys/class/leds/lcd-backlight/brightness 128
+
+on boot
+    setprop sys.usb.configfs 0
+    setprop sys.usb.config adb

@@ -1,0 +1,41 @@
+# SH-02J uses the stock-kernel legacy android_usb gadget. Keep the stock
+# recovery VID/PID and follow the stock recovery FunctionFS sequence. The
+# generic TWRP init.rc owns the adbd root restart; do not duplicate that trigger.
+on fs
+    # Stock qseecomd/libssd and the RPMB helper resolve these paths through
+    # bootdevice/by-name. Recovery's measured eMMC nodes are the same device,
+    # but ueventd does not create the bootdevice alias in this early boot.
+    symlink /dev/block/platform/soc/7824900.sdhci /dev/block/bootdevice
+    write /sys/class/android_usb/android0/enable 0
+    # SHARP's enable_store ignores enable=1 until this volatile USB gate is open.
+    # This is independent of bootloader state and of ADB public-key authorization.
+    write /sys/class/android_usb/android0/unlocked 1
+    write /sys/class/android_usb/android0/idVendor 18D1
+    write /sys/class/android_usb/android0/idProduct D001
+    write /sys/class/android_usb/android0/f_ffs/aliases adb
+    write /sys/class/android_usb/android0/functions adb
+    write /sys/class/android_usb/android0/iManufacturer ${ro.product.manufacturer}
+    write /sys/class/android_usb/android0/iProduct ${ro.product.model}
+    write /sys/class/android_usb/android0/iSerial ${ro.serialno}
+
+on property:sys.usb.config=none
+    stop adbd
+    write /sys/class/android_usb/android0/enable 0
+    setprop sys.usb.ffs.ready 0
+    setprop sys.usb.state none
+
+on property:sys.usb.config=adb
+    write /sys/class/android_usb/android0/enable 0
+    write /sys/class/android_usb/android0/unlocked 1
+    write /sys/class/android_usb/android0/idVendor 18D1
+    write /sys/class/android_usb/android0/idProduct D001
+    write /sys/class/android_usb/android0/f_ffs/aliases adb
+    write /sys/class/android_usb/android0/functions adb
+    start adbd
+
+# adbd must open FunctionFS endpoints before the legacy gadget is enabled.
+on property:sys.usb.ffs.ready=1
+    write /sys/class/android_usb/android0/unlocked 1
+    write /sys/class/android_usb/android0/functions adb
+    write /sys/class/android_usb/android0/enable 1
+    setprop sys.usb.state adb

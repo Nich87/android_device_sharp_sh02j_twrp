@@ -1,0 +1,13 @@
+# SH-02J's recovery-stage uevent ordering can expose the by-name directory
+# before all links resolve. Use the measured eMMC partition nodes directly.
+# Filesystem and encryption flags mirror the live stock fstab; p1 is shdiag,
+# and the removable card is the separate mmcblk1 device.
+/dev/block/mmcblk0p33 /system      ext4 ro,barrier=1                                                                  wait,verify
+/dev/block/mmcblk0p63 /cache       ext4 nosuid,nodev,noatime,barrier=1,noinit_itable,noauto_da_alloc                 wait,check,notrim
+/dev/block/mmcblk0p32 /vendor      ext4 ro,barrier=1                                                                  wait,verify
+/dev/block/mmcblk0p26 /firmware    vfat ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337                  wait,notrim
+/dev/block/mmcblk0p64 /data        ext4 nosuid,nodev,noatime,barrier=1,noinit_itable,noauto_da_alloc,errors=panic    wait,check,forceencrypt=/dev/block/mmcblk0p54
+/dev/block/mmcblk1p1 /external_sd vfat nosuid,nodev                                                                  wait
+/dev/block/mmcblk0p27 /boot        emmc defaults                                                                     defaults
+/dev/block/mmcblk0p29 /recovery    emmc defaults                                                                     defaults
+/dev/block/mmcblk0p48 /misc        emmc defaults                                                                     defaults

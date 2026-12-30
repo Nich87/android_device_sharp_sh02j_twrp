@@ -1,0 +1,11 @@
+# Recovery-only fstab consumed by Android 8 vold during TWRP FDE.
+#
+# vold is started after TWRP has mounted the stock system/vendor partitions.
+# The stock fstab names are not available in this recovery's early-boot
+# device tree, so use the measured eMMC nodes directly.  Keep the removable
+# card out of this file: TWRP's recovery.fstab owns /external_sd, while vold's
+# optional voldmanaged entry would make its startup fail when mmcblk1 is absent.
+/dev/block/mmcblk0p64 /data  ext4 nosuid,nodev,noatime,barrier=1,noinit_itable,noauto_da_alloc,errors=panic wait,check,forceencrypt=/dev/block/mmcblk0p54,quota
+/dev/block/mmcblk0p63 /cache ext4 nosuid,nodev,noatime,barrier=1,noinit_itable,noauto_da_alloc wait,check,notrim
+/dev/block/mmcblk0p26 /firmware vfat ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337 wait,notrim
+/dev/block/mmcblk0p48 /misc  emmc defaults defaults
